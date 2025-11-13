@@ -1,0 +1,55 @@
+import math
+
+def manning(Q=None, n=None, A=None, P=None, S=None):
+    """Calcula el caudal Q o pérdida de carga S con la ecuación de Manning."""
+    if Q is None:
+        # Calcular caudal
+        R = A / P
+        Q = (1 / n) * A * (R ** (2/3)) * (S ** 0.5)
+        return Q
+    else:
+        # Calcular pendiente requerida S
+        R = A / P
+        S = ((Q * n) / (A * (R ** (2/3)))) ** 2
+        return S
+
+
+def hazen_williams(C, D, S):
+    """Calcula el caudal con la ecuación de Hazen–Williams."""
+    Q = 0.278 * C * (D ** 2.63) * (S ** 0.54)
+    return Q
+
+
+def simulador_hidraulico():
+    print("=== Simulador Hidráulico ===")
+    print("1. Ecuación de Manning")
+    print("2. Ecuación de Hazen-Williams")
+    opcion = int(input("Seleccione el método (1 o 2): "))
+
+    if opcion == 1:
+        print("\n--- Cálculo con Ecuación de Manning ---")
+        n = float(input("Coeficiente de rugosidad n: "))
+        A = float(input("Área hidráulica A (m²): "))
+        P = float(input("Perímetro mojado P (m): "))
+        S = float(input("Pendiente S (m/m): "))
+
+        Q = manning(n=n, A=A, P=P, S=S)
+        print(f"\n Caudal Q = {Q:.4f} m³/s")
+
+    elif opcion == 2:
+        print("\n--- Cálculo con Ecuación de Hazen–Williams ---")
+        C = float(input("Coeficiente C: "))
+        D = float(input("Diámetro interno D (m): "))
+        S = float(input("Pendiente S (hf/L): "))
+
+        Q = hazen_williams(C, D, S)
+        print(f"\n Caudal Q = {Q:.2f} L/s")
+        print(f" Equivale a {Q/1000:.4f} m³/s")
+
+    else:
+        print("Opción no válida.")
+
+
+# Programa principal
+if _name_ == "_main_":
+    simulador_hidraulico()
